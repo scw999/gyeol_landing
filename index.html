@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>결하다 - 데이터 기반 관계 심리 연구소</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        body {
+            font-family: 'Noto Sans KR', sans-serif;
+        }
+        .hero-section {
+            position: relative;
+            height: 100vh;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+        .hero-video-wrapper {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -100;
+            pointer-events: none; /* Make iframe non-interactive */
+        }
+        .hero-video-wrapper iframe {
+            width: 100vw;
+            height: 56.25vw; /* 16:9 aspect ratio */
+            min-height: 100vh;
+            min-width: 177.77vh; /* 16:9 aspect ratio */
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translateX(-50%) translateY(-50%);
+        }
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: -50;
+        }
+        .hero-content {
+            z-index: 10;
+        }
+        .section-title {
+            font-weight: 900; /* Extra Bold */
+        }
+        .glow-btn {
+            box-shadow: 0 0 5px #f59e0b, 0 0 10px #f59e0b, 0 0 15px #f59e0b;
+        }
+        .card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+        [x-cloak] { display: none; }
+    </style>
+    <script src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js"></script>
+</head>
+<body class="bg-gray-50 text-gray-800">
+
+    <!-- Hero Section -->
+    <section id="hero" class="hero-section text-white">
+        <div class="hero-overlay"></div>
+        <div class="hero-video-wrapper">
+            <iframe
+                src="https://www.youtube.com/embed/csNZ3hxQ5LQ?autoplay=1&mute=1&loop=1&playlist=csNZ3hxQ5LQ&controls=0&showinfo=0&autohide=1&modestbranding=1"
+                frameborder="0"
+                allow="autoplay; encrypted-media"
+                allowfullscreen>
+            </iframe>
+        </div>
+        <div class="hero-content p-8">
+            <h1 class="text-4xl md:text-6xl font-black mb-4 leading-tight">당신의 '결혼 만족도',<br>미리 알아볼 수 있다면?</h1>
+            <p class="text-lg md:text-2xl mb-8 max-w-2xl">재미는 그만. 결하다 관계 심리 연구소는<br>데이터로 증명하는 '진짜 관계 과학'을 시작합니다.</p>
+            <a href="#predict" class="bg-amber-600 hover:bg-amber-700 text-white font-bold text-xl py-4 px-10 rounded-full glow-btn transition-transform transform hover:scale-105">
+                내 결혼 만족도 무료로 예측하기
+            </a>
+        </div>
+    </section>
+
+    <!-- Problem Section -->
+    <section id="problem" class="py-20 bg-white">
+        <div class="container mx-auto px-6 text-center">
+            <h2 class="section-title text-3xl md:text-4xl mb-4">아직도 당신의 미래를 운에 맡기시나요?</h2>
+            <p class="text-lg text-gray-600 mb-12 max-w-3xl mx-auto">우리는 시간, 돈, 감정을 낭비하는 기존의 방식에 의문을 던졌습니다.</p>
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="card bg-gray-50 p-8 rounded-2xl shadow-lg">
+                    <h3 class="text-2xl font-bold mb-4">끝없는 스와이핑</h3>
+                    <p class="text-gray-600">의미 없는 대화, 검증되지 않은 프로필에 지치셨나요? 당신의 소중한 시간은 그렇게 쓰는 것이 아닙니다.</p>
+                </div>
+                <div class="card bg-gray-50 p-8 rounded-2xl shadow-lg">
+                    <h3 class="text-2xl font-bold mb-4">비합리적 비용</h3>
+                    <p class="text-gray-600">수백만 원의 가입비, 아직도 매니저의 '감'에 의존하세요? 불투명한 과정은 이제 그만.</p>
+                </div>
+                <div class="card bg-gray-50 p-8 rounded-2xl shadow-lg">
+                    <h3 class="text-2xl font-bold mb-4">막연한 궁합</h3>
+                    <p class="text-gray-600">MBTI, 혈액형... 정말 당신의 행복한 미래를 보장하나요? 재미를 넘어 과학이 필요할 때입니다.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Solution Section -->
+    <section id="solution" class="py-20">
+        <div class="container mx-auto px-6 text-center">
+            <h2 class="section-title text-3xl md:text-4xl mb-4 text-amber-700">결하다는 과학입니다.</h2>
+            <p class="text-lg text-gray-600 mb-16 max-w-3xl mx-auto">'관계 심리 연구소'는 실제 데이터로 당신의 행복을 예측하고 설계합니다.</p>
+            
+            <div class="flex flex-col md:flex-row items-center gap-12 mb-16">
+                <div class="md:w-1/2">
+                    <img src="https://images.unsplash.com/photo-1623109484744-7ef632cbecc2?q=80&w=2670&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="함께 노트북을 보며 미소짓는 커플" class="rounded-2xl shadow-2xl aspect-video object-cover">
+                </div>
+                <div class="md:w-1/2 text-left">
+                    <h3 class="text-3xl font-bold mb-4">AI 관계 분석</h3>
+                    <p class="text-gray-600 text-lg mb-4">단순 스펙 매칭이 아닙니다. 120가지 행동 데이터, 소통 방식, 갈등 해결 유형, 삶의 우선순위까지 분석하여 관계의 본질을 파악합니다.</p>
+                    <ul class="list-disc list-inside text-gray-600 space-y-2">
+                        <li>소통 스타일 및 애착 유형 분석</li>
+                        <li>주요 가치관 및 삶의 목표 일치도</li>
+                        <li>갈등 상황에서의 회복탄력성 예측</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="flex flex-col md:flex-row-reverse items-center gap-12">
+                <div class="md:w-1/2">
+                    <img src="https://images.unsplash.com/photo-1530895325519-d42dac9bfd32?q=80&w=2670&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="해변에서 행복하게 걷는 커플" class="rounded-2xl shadow-2xl aspect-video object-cover">
+                </div>
+                <div class="md:w-1/2 text-left">
+                    <h3 class="text-3xl font-bold mb-4">결혼 만족도 예측 리포트</h3>
+                    <p class="text-gray-600 text-lg">실제 커플 10만 쌍의 장기 관계 데이터를 기반으로, 당신과 상대방의 '미래 결혼 만족도'를 예측하여 리포트로 제공합니다. 더 이상 막연한 기대가 아닌, 데이터에 기반한 확신으로 시작하세요.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How it Works Section -->
+    <section class="py-20 bg-white">
+        <div class="container mx-auto px-6 text-center">
+            <h2 class="section-title text-3xl md:text-4xl mb-4">결하다, 이렇게 과학적으로 작동합니다.</h2>
+            <p class="text-lg text-gray-600 mb-12 max-w-3xl mx-auto">단 3단계로 당신의 행복한 미래를 설계하세요.</p>
+            <div class="grid md:grid-cols-3 gap-8 max-w-5xl mx-auto">
+                <!-- Step 1 -->
+                <div class="text-center p-6">
+                    <div class="flex items-center justify-center h-24 w-24 rounded-full bg-amber-100 mx-auto mb-6">
+                        <i data-lucide="brain-circuit" class="w-12 h-12 text-amber-700"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-2">1. 관계 과학 분석</h3>
+                    <p class="text-gray-600">120개 행동 데이터, 가치관, 소통 방식을 기반으로 한 심층 분석을 통해 '나'를 먼저 이해합니다.</p>
+                </div>
+                <!-- Step 2 -->
+                <div class="text-center p-6">
+                    <div class="flex items-center justify-center h-24 w-24 rounded-full bg-amber-100 mx-auto mb-6">
+                        <i data-lucide="bot" class="w-12 h-12 text-amber-700"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-2">2. AI 파트너 추천</h3>
+                    <p class="text-gray-600">분석 결과를 바탕으로, 당신과 최적의 '결혼 만족도'를 보일 상대를 AI가 과학적으로 추천합니다.</p>
+                </div>
+                <!-- Step 3 -->
+                <div class="text-center p-6">
+                    <div class="flex items-center justify-center h-24 w-24 rounded-full bg-amber-100 mx-auto mb-6">
+                        <i data-lucide="handshake" class="w-12 h-12 text-amber-700"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-2">3. 확신 기반 연결</h3>
+                    <p class="text-gray-600">상대방의 '관계 만족도 예측 리포트'를 확인하고, 데이터가 증명하는 확신을 가지고 관계를 시작합니다.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- Target-Specific Appeal Section -->
+    <section id="appeal" class="py-20 bg-gray-900 text-white">
+        <div class="container mx-auto px-6">
+            <h2 class="section-title text-3xl md:text-4xl mb-12 text-center">우리는 당신의 본능적인 질문에<br>데이터로 답합니다.</h2>
+            <div class="grid md:grid-cols-2 gap-12">
+                <!-- For Women -->
+                <div class="bg-gray-800 p-8 rounded-2xl flex flex-col">
+                    <h3 class="text-2xl font-bold mb-4 text-amber-400">For Women</h3>
+                    <p class="text-3xl font-semibold mb-6">"어떤 남자가 바람 안 피고,<br>나에게만 충실할까요?"</p>
+                    <p class="text-gray-300 flex-grow">남자의 '충실함'과 '안정성', 스펙만으론 알 수 없습니다. 결하다는 120가지 행동 데이터를 분석해 당신의 미래를 안정적으로 지켜줄 파트너의 성향을 예측합니다.</p>
+                    <img src="https://images.unsplash.com/photo-1684251800966-b864ecafad40?q=80&w=1364&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="따뜻하게 포옹하는 커플" class="rounded-2xl mt-6 aspect-video object-cover">
+                </div>
+                <!-- For Men -->
+                <div class="bg-gray-800 p-8 rounded-2xl flex flex-col">
+                    <h3 class="text-2xl font-bold mb-4 text-amber-400">For Men</h3>
+                    <p class="text-3xl font-semibold mb-6">"어떤 여자가<br>나의 성공을 도울까요?"</p>
+                    <p class="text-gray-300 flex-grow">당신이 일에 집중하고 더 크게 성장할 수 있는 '안정적인 환경'. 결하다의 AI는 당신의 성공을 함께 만들어갈 최적의 파트너를 데이터로 증명합니다.</p>
+                    <img src="https://images.unsplash.com/photo-1677772874918-bb8c1d316f9a?q=80&w=2540&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="길을 함께 걷는 커플의 뒷모습" class="rounded-2xl mt-6 aspect-video object-cover">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="py-20 bg-white">
+        <div class="container mx-auto px-6">
+            <h2 class="section-title text-3xl md:text-4xl mb-10 text-center">자주 묻는 질문</h2>
+            <div class="max-w-3xl mx-auto" x-data="{ active: 1 }">
+                <div class="border-b">
+                    <div @click="active = active === 1 ? null : 1" class="flex justify-between items-center py-5 cursor-pointer">
+                        <h4 class="text-lg font-semibold">제 개인정보는 안전하게 관리되나요?</h4>
+                        <i x-show="active !== 1" data-lucide="plus" class="w-6 h-6 text-gray-500"></i>
+                        <i x-show="active === 1" x-cloak data-lucide="minus" class="w-6 h-6 text-amber-700"></i>
+                    </div>
+                    <div x-show="active === 1" x-collapse x-cloak class="pb-5 text-gray-600">
+                        그럼요. '결하다'는 업계 최고 수준의 암호화 기술과 보안 시스템을 사용하여 회원님의 모든 정보를 철저하게 보호합니다. 개인정보는 오직 관계 분석을 위한 데이터로만 활용되며, 외부에는 절대 공개되지 않습니다.
+                    </div>
+                </div>
+                <div class="border-b">
+                    <div @click="active = active === 2 ? null : 2" class="flex justify-between items-center py-5 cursor-pointer">
+                        <h4 class="text-lg font-semibold">기존 결정사와 비용은 어떻게 다른가요?</h4>
+                        <i x-show="active !== 2" data-lucide="plus" class="w-6 h-6 text-gray-500"></i>
+                        <i x-show="active === 2" x-cloak data-lucide="minus" class="w-6 h-6 text-amber-700"></i>
+                    </div>
+                    <div x-show="active === 2" x-collapse x-cloak class="pb-5 text-gray-600">
+                        '결하다'는 불필요한 가입비와 인력 기반의 컨설팅 비용을 모두 제거했습니다. AI 관계 분석과 리포트 제공은 무료이며, 실제 매칭이 성사될 때만 합리적인 비용을 지불하는 투명한 '성과 기반 과금 모델'을 운영합니다.
+                    </div>
+                </div>
+                <div class="border-b">
+                     <div @click="active = active === 3 ? null : 3" class="flex justify-between items-center py-5 cursor-pointer">
+                        <h4 class="text-lg font-semibold">MBTI나 다른 성격 테스트와는 무엇이 다른가요?</h4>
+                        <i x-show="active !== 3" data-lucide="plus" class="w-6 h-6 text-gray-500"></i>
+                        <i x-show="active === 3" x-cloak data-lucide="minus" class="w-6 h-6 text-amber-700"></i>
+                    </div>
+                    <div x-show="active === 3" x-collapse x-cloak class="pb-5 text-gray-600">
+                        MBTI는 자기 보고식 성격 유형이지만, '결하다'의 AI 분석은 실제 커플 10만 쌍의 장기 관계 데이터와 행동 심리학에 기반합니다. 개인의 성향뿐만 아니라 두 사람 사이의 상호작용과 미래 만족도까지 통계적으로 예측한다는 점에서 근본적인 차이가 있습니다.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Final CTA Section -->
+    <section id="predict" class="py-24 bg-amber-700 text-white">
+        <div class="container mx-auto px-6 text-center">
+            <h2 class="section-title text-4xl md:text-5xl mb-4">당신의 미래,<br>이제 과학에게 물어보세요.</h2>
+            <p class="text-xl mb-10 max-w-2xl mx-auto">지금 사전 등록하고, 당신의 '결혼 만족도 예측 리포트'를<br>가장 먼저 무료로 받아보세요.</p>
+            <div class="max-w-md mx-auto">
+                <form class="flex flex-col sm:flex-row gap-4">
+                    <input type="email" placeholder="이메일 주소를 입력하세요" class="w-full px-6 py-4 rounded-full text-gray-800 focus:outline-none focus:ring-4 focus-ring-amber-300" required>
+                    <button type="submit" class="bg-gray-900 hover:bg-black text-white font-bold text-lg py-4 px-8 rounded-full transition-transform transform hover:scale-105">
+                        리포트 무료 신청하기
+                    </button>
+                </form>
+                 <p class="text-amber-200 mt-4 text-sm">사전 등록 시 론칭 알림 및 특별 혜택을 보내드립니다.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-gray-400 py-8">
+        <div class="container mx-auto px-6 text-center">
+            <p>&copy; 2025 Gyeolhada Inc. All rights reserved.</p>
+            <p class="text-sm">결하다는 통계와 데이터에 기반한 관계 분석 서비스를 제공하며, 실제 결혼의 성공을 보장하지는 않습니다.</p>
+        </div>
+    </footer>
+
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+</html>
+
